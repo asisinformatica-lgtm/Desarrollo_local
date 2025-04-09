@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="sale_order_tree_points" model="ir.ui.view">
+        <field name="name">order.tree.points</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="validity_date" position="after">
+                 <field name="order_points" optional="hide"/>
+            
+            </field>
+         </field>
+
+    </record>
+
+</odoo>

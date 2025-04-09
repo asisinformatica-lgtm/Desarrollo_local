@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_fleet_vehicle_form_inherit_prueba" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Agregar el campo de fecha de asignación del piloto -->
+            <xpath expr="//field[@name='next_assignation_date']" position="after">
+                <field name="pilot_assignment_date" options="{'min_date': 0}"/>
+            </xpath>
+
+            <!-- Agregar el botón al encabezado -->
+            <xpath expr="//header" position="inside">
+                <button name="action_show_pilot_info" type="object" string="Mostrar Info Piloto"
+                        class="oe_highlight" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

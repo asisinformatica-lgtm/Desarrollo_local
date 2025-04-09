@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="viajes_realizados_list" model="ir.ui.view">
+        <field name="name">new.list.vehicle.flota</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle">
+                <field name="stage_example"/>
+                <field name="active"/>
+                <field name="license_plate" readonly="1"/>
+                <field name="model_id" readonly="1"/>
+                <field name="category_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="viajes_no_realizados_list" model="ir.ui.view">
+        <field name="name">new.list.vehicle.flota</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="arch" type="xml">
+            <list string="Vehicle">
+                <field name="license_plate" readonly="1"/>
+                <field name="model_id" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="viajes_realizados_tablero_action" model="ir.actions.act_window">
+        <field name="name">Vehículos</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="viajes_realizados_list"/>
+    </record>
+
+    <record id="viajes_realizados_tablero_action_2" model="ir.actions.act_window">
+        <field name="name">Vehículos</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="viajes_no_realizados_list"/>
+    </record>
+
+    <record id="kanban_view_fleet_dashboard" model="ir.actions.act_window">
+        <field name="name">Vehículos</field>
+        <field name="res_model">fleet.vehicle</field>
+        <field name="view_mode">graph</field>
+        <field name="help" type="html">
+            <graph string="Estado de Viajes" type="bar">
+                <field name="stage_example" type="row"/>
+                <field name="id" type="count"/>
+            </graph>
+        </field>    
+    </record>
+
+    <menuitem name="Flota en transito"
+          id="viajes_realizados_tablero_1"
+          sequence="2" action="viajes_realizados_tablero_action"
+          parent="fleet.menu_root"/>
+
+    <menuitem name="Ver reportes"
+          id="ver_reportes_tablero_1"
+          sequence="1" action="kanban_view_fleet_dashboard"
+          parent="fleet.menu_fleet_reporting"/>
+
+    <menuitem name="Flota sin transito"
+          id="viajes_realizados_tablero_2"
+          sequence="3" action="viajes_realizados_tablero_action_2"
+          parent="fleet.menu_root"/>
+</odoo>

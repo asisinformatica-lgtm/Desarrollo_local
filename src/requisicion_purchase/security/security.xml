@@ -1,0 +1,19 @@
+<odoo>
+        <data noupdate="1">
+            <!-- Grupo de permisos para eliminar líneas de requisición -->
+            <record id="group_delete_requisition_line" model="res.groups">
+                <field name="name">Permiso para eliminar líneas de requisición</field>
+                <field name="category_id" ref="base.module_category_hidden"/> 
+                <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            </record>
+
+            <!-- Grupo de Finanzas -->
+            <record id="group_finanzas" model="res.groups">
+                <field name="name">Departamento de Finanzas</field>
+                <field name="category_id" ref="base.module_category_accounting"/>
+                <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            </record>
+
+        </data>
+
+</odoo>

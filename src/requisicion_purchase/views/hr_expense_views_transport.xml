@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista Árbol Extendida -->
+    <record id="view_expense_tree_transport" model="ir.ui.view">
+        <field name="name">hr.expense.tree.transport</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.view_my_expenses_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="fleet_vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="origin_port"/>
+                <field name="destination_port"/>
+                <field name="service_type"/>
+                <field name="customs_status"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vista formulario extendida para gastos de transporte -->
+    <record id="view_expense_form_transport" model="ir.ui.view">
+        <field name="name">hr.expense.form.transport</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[1]" position="after">
+                <group string="Datos de Transporte">
+                    <field name="fleet_vehicle_id"/>
+                    <field name="driver_id"/>
+                    <field name="origin_port"/>
+                    <field name="destination_port"/>
+                    <field name="service_type"/>
+                    <field name="customs_status"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Vista de Búsqueda Extendida -->
+    <record id="view_expense_search_transport" model="ir.ui.view">
+        <field name="name">hr.expense.search.transport</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <!-- Filtros rápidos -->
+                <filter string="Plataforma" name="service_type_plataforma" domain="[('service_type', '=', 'plataforma')]"/>
+                <filter string="Lowboy" name="service_type_lowboy" domain="[('service_type', '=', 'lowboy')]"/>
+                <filter string="Con Fianza" name="customs_status_fianza" domain="[('customs_status', '=', 'fianza')]"/>
+
+                <!-- Campos para buscar -->
+                <field name="fleet_vehicle_id"/>
+                <field name="driver_id"/>
+                <field name="origin_port"/>
+                <field name="destination_port"/>
+
+                <!-- Agrupar por -->
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Piloto" name="group_by_driver" context="{'group_by': 'driver_id'}"/>
+                    <filter string="Vehículo" name="group_by_vehicle" context="{'group_by': 'fleet_vehicle_id'}"/>
+                    <filter string="Tipo de Servicio" name="group_by_service" context="{'group_by': 'service_type'}"/>
+                    <filter string="Puerto Origen" name="group_by_origin" context="{'group_by': 'origin_port'}"/>
+                    <filter string="Puerto Destino" name="group_by_destination" context="{'group_by': 'destination_port'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+<odoo>
+    <record id="view_task_form_inherit" model="ir.ui.view">
+        <field name="name">project.task.form.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2" />
+        <field name="arch" type="xml">
+            <!-- Coloca el campo pilot_id después de tag_ids -->
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="pilot_id" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

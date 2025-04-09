@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_fleet_vehicle_form_inherit_services" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.services.inherit</field>
+        <field name="model">fleet.vehicle.log.services</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_log_services_view_form"/> 
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vendor_id']" position="after">
+                <field name="purchase_order_id" />
+            </xpath>
+
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Productos" name="fleet_service_order_line">
+                        <field name="fleet_service_order_line" context="{}" options="{}">
+                            <list editable="bottom">
+                                <field name="product_id" options="{'no_open': True}"/>
+                                <field name="product_qty"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Productos 2"/>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

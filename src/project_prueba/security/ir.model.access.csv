@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fleet.vehicle.log.services.line,access_fleet.vehicle.log.services.line,model_fleet_vehicle_log_services_line,base.group_user,1,1,1,1
+access_fleet.vehicle.odometer.limit,access_fleet.vehicle.odometer.limit,model_fleet_vehicle_odometer_limit,base.group_user,1,1,1,1
+access_post_data,Acceso a Post Data,model_post_data,,1,1,1,1

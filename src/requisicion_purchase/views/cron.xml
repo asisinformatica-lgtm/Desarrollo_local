@@ -1,0 +1,13 @@
+<odoo>
+    <data noupdate="1">
+        <record id="cron_send_requisition_report" model="ir.cron">
+            <field name="name">Enviar Reporte de Requisiciones por Correo</field>
+            <field name="model_id" ref="model_export_excel_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.send_excel_by_email()</field>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_type">days</field>
+            <field name="interval_number">1</field> 
+        </record>
+    </data>
+</odoo>

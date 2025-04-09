@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_purchase_requisition_form" model="ir.ui.view">
+        <field name="name">purchase.requisition.form</field>
+        <field name="model">purchase.requisition</field>
+        <field name="arch" type="xml">
+            <form string="Requisición de Compra">
+                <field name="state" widget="statusbar"/>
+              
+                <header>
+                    <button name="action_submit" string="Enviar a Aprobación" type="object" class="oe_highlight"
+                        invisible="state not in ['draft']"/>
+
+                    <button name="action_approve" string="Aprobar" type="object" class="oe_highlight"
+                            groups="purchase.group_purchase_manager"
+                            invisible="state != 'to_approve'"/>
+
+                    <button name="action_reject" string="Rechazar" type="object"
+                            groups="purchase.group_purchase_manager"
+                            invisible="state != 'to_approve'"/>
+
+                    <button name="action_reset_to_draft" string="Volver a Borrador" type="object" class="oe_secondary"
+                            invisible="state != 'rejected'"/>
+
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" string="Número de Requisición"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <field name="request_date" string="Fecha de Solicitud" readonly="state in ['approved', 'rejected']"/>
+                        <field name="job_position" string="Puesto" readonly="state in ['approved', 'rejected']"/>
+                        <field name="department_id" string="Departamento Solicitante" readonly="state in ['approved', 'rejected']"/>
+                        <field name="assigned_department_id" string="Departamento Asignado" readonly="state in ['approved', 'rejected']"/>
+                        <field name="request_type" string="Tipo de Solicitud" readonly="state in ['approved', 'rejected']"/>
+                        <field name="state" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="currency_id" string="Moneda" readonly="state in ['approved', 'rejected']"/>
+                        <field name="disbursement_date" readonly="state in ['approved', 'rejected'] == 'draft'" invisible="state == 'draft'"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Productos Solicitados">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id" string="Producto"/>
+                                    <field name="name" string="Descripción"/>
+                                    <field name="product_qty" string="Cantidad"/>
+                                    <field name="product_uom_id" string="Unidad de Medida"/>
+                                    <field name="placa_id" string="Placa"/>
+                                    <field name="account_id" string="Cuenta Contable"/>
+                                    
+                                    <!-- Agregamos el campo oculto para condicionar las columnas -->
+                                    <field name="is_requisition_approved" column_invisible="1" depends="requisition_id.state"/>
+                                    <field name="requisition_id" column_invisible="1"/>
+
+                                    <!-- Estas columnas solo serán visibles para Finanzas -->
+                                    <field name="partner_id" string="Proveedor"
+                                        groups="requisicion_purchase.group_finanzas"
+                                        modifiers="{'readonly': [('requisition_id.state', '!=', 'to_approve')]}"/>
+                                    <field name="tax_id" string="Impuesto"
+                                        groups="requisicion_purchase.group_finanzas"
+                                        modifiers="{'readonly': [('requisition_id.state', '!=', 'to_approve')]}"/>
+                                    <field name="unit_price" string="Precio Unitario"
+                                        groups="requisicion_purchase.group_finanzas"
+                                        modifiers="{'readonly': [('requisition_id.state', '!=', 'to_approve')]}"/>
+                                    <field name="total_price" string="Precio Total"
+                                        groups="requisicion_purchase.group_finanzas"
+                                        modifiers="{'readonly': [('requisition_id.state', '!=', 'to_approve')]}"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_amount" string="Total" widget="monetary"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+
+               <chatter>
+                    <field name="message_ids"></field>
+                    <field name="message_follower_ids"></field>
+               </chatter>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_purchase_requisition_tree" model="ir.ui.view">
+        <field name="name">purchase.requisition.tree</field>
+        <field name="model">purchase.requisition</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" string="Número"/>
+                <field name="request_date" string="Fecha de Solicitud"/>
+                <field name="department_id" string="Departamento"/>
+                <field name="currency_id" string="Moneda"/>
+                <field name="total_amount" string="Total" sum="Total"/>
+                <field name="state" string="Estado"  decoration-success="state == 'approved'"
+                    decoration-info="state == 'to_approve'" 
+                    widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_purchase_requisition_search" model="ir.ui.view">
+        <field name="name">purchase.requisition.search</field>
+        <field name="model">purchase.requisition</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Número"/>
+                <field name="department_id" string="Departamento"/>
+                <filter string="Por Aprobar" name="to_approve" domain="[('state', '=', 'to_approve')]"/>
+                <group expand="0" string="Agrupar Por">
+                    <filter string="Estado" name="state" context="{'group_by': 'state'}"/>
+                    <filter string="Departamento" name="department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Moneda" name="currency_id" context="{'group_by': 'currency_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Restaurada -->
+    <record id="action_purchase_requisition" model="ir.actions.act_window">
+        <field name="name">Requisiciones de Compra</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">purchase.requisition</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_purchase_requisition_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera requisición de compra
+            </p>
+        </field>
+    </record>
+
+    <!-- Menús Restaurados -->
+    <menuitem id="menu_purchase_requisition_root"
+              name="Requisiciones"
+              parent="purchase.menu_purchase_root"
+              sequence="2"/>
+
+    <menuitem id="menu_purchase_requisition"
+              name="Requisiciones de Compra"
+              parent="menu_purchase_requisition_root"
+              action="action_purchase_requisition"
+              sequence="1"/>
+</odoo>

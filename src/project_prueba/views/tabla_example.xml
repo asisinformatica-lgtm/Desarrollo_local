@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_post_data_tree" model="ir.ui.view">
+        <field name="name">post.data.tree</field>
+        <field name="model">post.data</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="title"/>
+                <field name="body"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_post_data_form" model="ir.ui.view">
+        <field name="name">post.data.form</field>
+        <field name="model">post.data</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="title"/>
+                        <field name="body"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_post_data" model="ir.actions.act_window">
+        <field name="name">Posts Descargados</field>
+        <field name="res_model">post.data</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_post_data" name="Posts Descargados" parent="base.menu_administration" action="action_post_data"/>
+
+    <record id="action_post_data" model="ir.actions.act_window">
+        <field name="name">Posts Descargados</field>
+        <field name="res_model">post.data</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

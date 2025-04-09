@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_fleet_vehicle_search_custom" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.custom</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='available']" position="inside">
+                <filter string="Prueba: Diesel" name="fuel_type_2" domain="[('fuel_type_2', '=', 'diesel')]" />
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+
+

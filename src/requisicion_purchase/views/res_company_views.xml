@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record id="view_company_form_dropbox_fields" model="ir.ui.view">
+            <field name="name">res.company.form.dropbox.credentials</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='color']" position="after">
+                    <separator string="Dropbox API" colspan="2"/>
+                    <field name="dropbox_app_key_enc" password="True"/>
+                    <field name="dropbox_app_secret_enc" password="True"/>
+                    <field name="dropbox_refresh_token_enc" password="True"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,111 @@
+<odoo>
+    
+
+        <record id="action_report_purchase_order" model="ir.actions.report">
+            <field name="name">Solicitud de Requisición</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">project_prueba.report_purchase_order</field>
+            <field name="report_file">project_prueba.report_purchase_order</field>
+            <field name="print_report_name">'Order'</field>
+            <field name="binding_model_id" ref="project_prueba.model_purchase_order" />
+            <field name="binding_type">report</field>
+        </record>
+
+    <template id="report_purchase_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="order">
+                <div t-att-data-oe-model="order._name" t-att-data-oe-id="order.id">
+                    <meta charset="UTF-8"/>
+                    
+                    <!-- Encabezado -->
+                    <div class="header" style="text-align: center; width: 100%;">
+                        <table style="width: 100%; border-bottom: 2px solid black;">
+                            <tr>
+                                <td style="width: 20%; text-align: left;">
+                                    <img t-att-src="'/project_prueba/static/img/logo1.jpeg'" style="width: 120px; height: auto;"/>
+                                </td>
+                                <td style="width: 60%; text-align: center; font-size: 12px;">
+                                    <strong>Grupo Caribbean Port, Sociedad Anónima</strong><br/>
+                                    Santo Tomás De Castilla, Puerto Barrios, Izabal, Guatemala, C.A.<br/>
+                                    Teléfono: (+502) 77362000<br/>
+                                    Email: caribbeanport@hotmail.com
+                                </td>
+                                <td style="width: 20%; text-align: right;">
+                                    <img t-att-src="'/project_prueba/static/img/logo2.jpeg'" style="width: 120px; height: auto;"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <hr style="border: 1px solid #000; margin-bottom: 10px;"/>
+                    <h2 style="text-align: center; margin-top: 5px; color: #000;">ORDEN DE COMPRA</h2>
+
+                    <!-- Información general -->
+                    <table style="width: 80%; margin: 0 auto; border-collapse: collapse; font-size: 12px; margin-bottom: 10px;">
+                        <tr>
+                            <td><strong>FECHA DE SOLICITUD</strong></td>
+                            <td t-esc="order.fecha_solicitud"/>
+                            <td><strong>SOLICITUD NO</strong></td>
+                            <td t-esc="order.numero_solicitud"/>
+                        </tr>
+                        <tr>
+                            <td><strong>NOMBRE DEL SOLICITANTE</strong></td>
+                            <td t-esc="order.solicitante"/>
+                        </tr>
+                        <tr>
+                            <td><strong>PUESTO</strong></td>
+                            <td t-esc="order.puesto"/>
+                        </tr>
+                        <tr>
+                            <td><strong>DEPARTAMENTO</strong></td>
+                            <td t-esc="order.departamento"/>
+                        </tr>
+                        <tr>
+                            <td><strong>TIPO DE SOLICITUD</strong></td>
+                            <td t-esc="order.tipo_solicitud"/>
+                        </tr>
+                        <tr>
+                            <td><strong>FECHA DE DESEMBOLSO</strong></td>
+                            <td t-esc="order.fecha_desembolso"/>
+                        </tr>
+                    </table>
+
+                    <!-- Tabla de productos -->
+                    <table style="width: 90%; margin: 0 auto; border-collapse: collapse; font-size: 12px; margin-bottom: 20px; border: 1px solid black;">
+                        <thead>
+                            <tr style="background-color: #0094FF; color: white; font-weight: bold; text-align: center;">
+                                <th style="border: 1px solid black; width: 5%;">No.</th>
+                                <th style="border: 1px solid black; width: 15%;">PRODUCTO</th>
+                                <th style="border: 1px solid black; width: 8%;">CANTIDAD</th>
+                                <th style="border: 1px solid black; width: 10%;">UNIDAD/MEDIDA</th>
+                                <th style="border: 1px solid black; width: 20%;">DESCRIPCIÓN</th>
+                                <th style="border: 1px solid black; width: 10%;">PLACA</th>
+                                <th style="border: 1px solid black; width: 12%;">CUENTA CONTABLE</th>
+                                <th style="border: 1px solid black; width: 10%;">PROVEEDOR</th>
+                                <th style="border: 1px solid black; width: 10%;">PRECIO UNITARIO</th>
+                                <th style="border: 1px solid black; width: 10%;">TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="order.order_line" t-as="line">
+                                <tr style="height: 25px; vertical-align: middle; text-align: center;">
+                                    <td style="border: 1px solid black; width: 5%;" t-esc="line.sequence"/>
+                                    <td style="border: 1px solid black; width: 15%;" t-esc="line.product_id.name"/>
+                                    <td style="border: 1px solid black; width: 8%;" t-esc="line.product_qty"/>
+                                    <td style="border: 1px solid black; width: 10%;" t-esc="line.unidad_medida.name"/>
+                                    <td style="border: 1px solid black; width: 20%; text-align: left;" t-esc="line.name"/>
+                                    <td style="border: 1px solid black; width: 10%;" t-esc="line.placa.license_plate"/>
+                                    <td style="border: 1px solid black; width: 12%;" t-esc="line.cuenta_contable.name"/>
+                                    <td style="border: 1px solid black; width: 10%;" t-esc="line.proveedor.name"/>
+                                    <td style="border: 1px solid black; width: 10%; text-align: right;" t-esc="line.price_unit"/>
+                                    <td style="border: 1px solid black; width: 10%; text-align: right; font-weight: bold; background-color: #D5DBDB;" t-esc="line.total"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

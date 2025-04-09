@@ -1,0 +1,125 @@
+<odoo>
+
+<!-- <template id="report_invoice_with_payments">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="row">
+                        <t t-if="o.partner_shipping_id and (o.partner_shipping_id != o.partner_id)">
+                            <div class="col-6">
+                                <t t-set="information_block">
+                                    <div groups="account.group_delivery_invoice_address" name="shipping_address_block">
+                                        <strong>Shipping Address:</strong>
+                                        <div t-field="o.partner_shipping_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="col-6" name="address_not_same_as_shipping">
+                                <t t-set="address">
+                                    <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                                    <div t-if="o.partner_id.vat" id="partner_vat_address_not_same_as_shipping">
+                                        <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-esc="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                                        <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                                    </div>
+                                </t>
+                            </div>
+                            </t>
+                        </t>
+                    </t>
+                </t>
+            </t>
+        </template> -->
+
+    <template id="report_employee_info_template">
+        <t t-call="web.external_layout">
+            <t t-set="doc_ids" t-value="docs.ids"/>
+            <t t-foreach="docs" t-as="employee">
+                <div class="page" style="font-family: 'DejaVu Sans', sans-serif; width: 100%; padding: 20px;">
+                     <t t-if="employee.company_id.logo">
+                                <img t-att-src="'data:image/png;base64,%s' % employee.company_id.logo.decode('utf-8')"
+                                    style="position: fixed;
+        top: 10%;
+        left: 10%;
+        transform: translate(-50%, -50%);
+        opacity: 0.2; /* Transparencia */
+        width: 700px; /* Ajusta el tamaño */
+        height: auto;
+        z-index: -1;"/>
+                            </t>
+                    <!-- 🔹 ENCABEZADO -->
+                    <header style="background-color:rgb(92, 138, 231); color: white; padding: 15px; text-align: center; border-radius: 5px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+
+
+
+                           
+
+                            <div style="text-align: right;">
+                                <h2 style="margin: 0; font-size: 20px; font-weight: bold;" t-esc="employee.company_id.name"/>
+                                <p style="margin: 2px 0; font-size: 12px;" t-esc="employee.company_id.phone"/>
+                                <p style="margin: 2px 0; font-size: 12px;" t-esc="employee.company_id.email"/>
+                                <p style="margin: 2px 0; font-size: 12px;" t-esc="employee.company_id.street"/>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- 🔹 CONTENIDO PRINCIPAL (DENTRO DE <main>) -->
+                    <main>
+                        <h3 style="background-color: #2980B9; color: white; padding: 12px; text-align: center; border-radius: 5px; margin-top: 20px;">
+                            Información del Empleado
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
+                            <tr style="background-color: #D5DBDB; font-weight: bold;">
+                                <td style="padding: 10px;">Nombre:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.name"/>
+                                <td style="padding: 10px;">Puesto:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.job_id.name"/>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;">Departamento:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.department_id.name"/>
+                                <td style="padding: 10px;">Teléfono:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.work_phone"/>
+                            </tr>
+                            <tr style="background-color: #D5DBDB; font-weight: bold;">
+                                <td style="padding: 10px;">Correo Electrónico:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.work_email"/>
+                                <td style="padding: 10px;">Compañía:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.company_id.name"/>
+                            </tr>
+                        </table>
+
+                        <h3 style="background-color: #2980B9; color: white; padding: 12px; text-align: center; border-radius: 5px;">
+                            Detalles Adicionales
+                        </h3>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
+                            <tr>
+                                <td style="padding: 10px;">Fecha de Ingreso:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.contract_id.date_start"/>
+                            </tr>
+                            <tr style="background-color: #D5DBDB; font-weight: bold;">
+                                <td style="padding: 10px;">Ubicación de Trabajo:</td>
+                                <td style="padding: 10px; color: #2C3E50;" t-esc="employee.work_location_id.name"/>
+                            </tr>
+                        </table>
+                    </main>
+
+                    <!-- 🔹 PIE DE PÁGINA -->
+                    <div style="text-align: center; margin-top: 40px;">
+                        <p style="font-weight: bold; font-size: 14px;">Firma del Empleado</p>
+                        <p>____________________________________</p>
+                        <p style="font-weight: bold; font-size: 14px;" t-esc="employee.name"/>
+                    </div>
+
+                </div>
+
+                <!-- Salto de página entre empleados -->
+                <div style="page-break-after: always;"></div>
+
+            </t>
+        </t>
+    </template>
+</odoo>
+

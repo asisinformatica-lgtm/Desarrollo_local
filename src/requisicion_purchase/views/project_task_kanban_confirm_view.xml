@@ -1,0 +1,13 @@
+<!-- Archivo XML: task_stage_confirm_kanban_view.xml -->
+<odoo>
+    <record id="project_task_kanban_stage_confirm_view" model="ir.ui.view">
+        <field name="name">project.task.kanban.confirm.dialog</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_controller">custom-kanban-confirmation</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

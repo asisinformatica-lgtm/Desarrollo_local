@@ -1,0 +1,37 @@
+<odoo>
+  <record id="action_report_employee_info_2" model="ir.actions.report">
+        <field name="name">Impresion de Kevin</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">project_prueba.report_employee_info_template_2</field>
+        <field name="report_file">project_prueba.report_employee_info_template_2</field>
+        <field name="print_report_name">(object.name)</field>
+        <field name="attachment">(object.name or 'Info_Empleado').replace('/','_')</field>
+        <field name="binding_model_id" ref="model_hr_employee"/>
+        <field name="binding_type">report</field>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <odoo>
+    <report
+        id="action_report_employee_info"
+        model="hr.employee"
+        string="Imprimir Info Empleado"
+        report_type="qweb-pdf"
+        file="project_prueba.report_employee_info_template"
+        name="project_prueba.report_employee_info_template"
+        print_report_name="'Info_Empleado_%s' % (object.name)"
+    />
+</odoo> -->

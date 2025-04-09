@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="email_template_purchase_requisition" model="mail.template">
+        <field name="name">Notificación de Requisición de Compra</field>
+        <field name="model_id" ref="model_purchase_requisition"/>
+        <field name="email_from">{{object.create_uid.login}}</field> 
+        <field name="email_to">{{object.assigned_department_id.manager_id.work_email}}</field>
+        <field name="subject">Requisición de Compra {{object.name}} - En Espera de Aprobación</field>
+        <field name="body_html" type="html">
+            <p>Estimado <t t-out="object.assigned_department_id.manager_id.name"/></p>
+            <p>Se ha enviado la requisición <strong><t t-out="object.name"/></strong> para su aprobación.</p>
+            <p>Detalles:</p>
+            <ul>
+                <li><strong>Solicitante:</strong> <t t-out="object.create_uid.name"/></li>
+                <li><strong>Departamento Solicitante:</strong> <t t-out="object.department_id.name"/></li>
+                <li><strong>Fecha de Solicitud:</strong> <t t-out="object.request_date"/></li>
+                <li><strong>Monto Total:</strong> <t t-out="object.total_amount"/><t t-out="object.currency_id.name"/></li>
+            </ul>
+            <p>Por favor, revise la requisición en Odoo y apruébela o rechácela.</p>
+            <div style="margin: 16px 0px 16px 0px;">
+                            <a t-attf-href="/web#id={{ object.id }}&amp;model=purchase.requisition&amp;view_type=form"
+                                style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
+                                Revisar Requisición
+                            </a>
+                        </div>
+            <p>Gracias.</p>
+        </field>
+    </record>
+</odoo>

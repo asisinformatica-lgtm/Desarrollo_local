@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_fleet_vehicle_form_inherit" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <header>
+            </header>
+            <field name="model_id" position="before">
+                <field name="stage_example" widget="statusbar" options="{'clickable': '1'}"/>
+            </field>
+            <field name="location" position="after">
+                <field name="fuel_type_2"/>
+            </field>
+
+            <xpath expr="//field[@name='location']" position="before">
+                <field name="stage_example"/>
+            </xpath>
+
+            <xpath expr="//group[@col='2']/group[1]/field[@name='company_id']" position="before">
+                <field name="description_example" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_view_search_inherit" model="ir.ui.view">
+        <field name="name">fleet.vehicle.view.search.inherit</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='planned']" position="after">
+                <filter string="En Viaje" name="stage_example" domain="[('stage_example', '=', 'travel')]" />
+                <filter string="Finalizados" name="stage_example" domain="[('stage_example', '=', 'finish')]" />
+            </xpath>
+        </field>
+    </record>
+
+   <record id="fleet_vehicle_form_odometer_inherit" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.odometer.inherit</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='manager_id']" position="before">
+                <field name="limite_odometro"/>
+                <field name="proximo_limite_odometro" readonly="1"/>
+                <field name="kms_recorridos"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

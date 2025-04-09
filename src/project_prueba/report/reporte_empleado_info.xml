@@ -1,0 +1,95 @@
+<odoo>
+    <template id="report_employee_info_template_2">
+        <t t-call="web.html_container">
+           <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                        <div class="page" style="font-family: 'DejaVu Sans', sans-serif; width: 100%; padding: 20px;">
+                            <t t-if="o.company_id.logo">
+                                        <img t-att-src="'data:image/png;base64,%s' % o.company_id.logo.decode('utf-8')"
+                                            style="position: fixed;
+                                top: 10%;
+                                left: 10%;
+                                transform: translate(-50%, -50%);
+                                opacity: 0.2; /* Transparencia */
+                                width: 700px; /* Ajusta el tamaño */
+                                height: auto;
+                                z-index: -1;"/>
+                                    </t>
+                            
+                            <header style="background-color:rgb(92, 138, 231); color: white; padding: 15px; text-align: center; border-radius: 5px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+
+
+
+                                
+
+                                    <div style="text-align: right;">
+                                        <h2 style="margin: 0; font-size: 20px; font-weight: bold;" t-esc="o.company_id.name"/>
+                                        <p style="margin: 2px 0; font-size: 12px;" t-esc="o.company_id.phone"/>
+                                        <p style="margin: 2px 0; font-size: 12px;" t-esc="o.company_id.email"/>
+                                        <p style="margin: 2px 0; font-size: 12px;" t-esc="o.company_id.street"/>
+                                    </div>
+                                </div>
+                            </header>
+
+                            
+                            <main>
+                                <h3 style="background-color: #2980B9; color: white; padding: 12px; text-align: center; border-radius: 5px; margin-top: 20px;">
+                                    Información del Empleado
+                                </h3>
+
+                                <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
+                                    <tr style="background-color: #D5DBDB; font-weight: bold;">
+                                        <td style="padding: 10px;">Nombre:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.name"/>
+                                        <td style="padding: 10px;">Puesto:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.job_id.name"/>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px;">Departamento:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.department_id.name"/>
+                                        <td style="padding: 10px;">Teléfono:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.work_phone"/>
+                                    </tr>
+                                    <tr style="background-color: #D5DBDB; font-weight: bold;">
+                                        <td style="padding: 10px;">Correo Electrónico:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.work_email"/>
+                                        <td style="padding: 10px;">Compañía:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.company_id.name"/>
+                                    </tr>
+                                </table>
+
+                                <h3 style="background-color: #2980B9; color: white; padding: 12px; text-align: center; border-radius: 5px;">
+                                    Detalles Adicionales
+                                </h3>
+
+                                <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 20px;">
+                                    <tr>
+                                        <td style="padding: 10px;">Fecha de Ingreso:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.contract_id.date_start"/>
+                                    </tr>
+                                    <tr style="background-color: #D5DBDB; font-weight: bold;">
+                                        <td style="padding: 10px;">Ubicación de Trabajo:</td>
+                                        <td style="padding: 10px; color: #2C3E50;" t-esc="o.work_location_id.name"/>
+                                    </tr>
+                                </table>
+                            </main>
+
+                            
+                            <div style="text-align: center; margin-top: 40px;">
+                                <p style="font-weight: bold; font-size: 14px;">Firma del Empleado</p>
+                                <p>____________________________________</p>
+                                <p style="font-weight: bold; font-size: 14px;" t-esc="o.name"/>
+                            </div>
+
+                        </div>
+
+                       
+                        <div style="page-break-after: always;"></div> 
+                        
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

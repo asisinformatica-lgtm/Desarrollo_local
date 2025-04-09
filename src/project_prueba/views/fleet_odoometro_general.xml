@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+        <record id="seq_limit_odoometer" model="ir.sequence">
+            <field name="name">Limite odoometro para cambios</field>
+            <field name="code">fleet.vehicle.odometer.limit</field>
+            <field name="prefix">OD</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+    </data>
+
+    <record id="fleet_vehicle_odometer_limit_list" model="ir.ui.view">
+        <field name="name">fleet.vehicle.odometer.limit.list</field>
+        <field name="model">fleet.vehicle.odometer.limit</field>
+        <field name="arch" type="xml">
+            <list string="Limites de cambio de odómetro">
+                <field name="name"/>
+                <field name="odoometer_limit"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_odometer_limit_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.odometer.limit.form</field>
+        <field name="model">fleet.vehicle.odometer.limit</field>
+        <field name="arch" type="xml">
+            <form string="Limites de cambio de odómetro">
+                <sheet>
+                    <div class="oe_title">
+                        <h1 class="d-flex">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="odoometer_limit" />
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_odometer_limit_search" model="ir.ui.view">
+        <field name="name">fleet.vehicle.odometer.limit.search</field>
+        <field name="model">fleet.vehicle.odometer.limit</field>
+        <field name="arch" type="xml">
+            <search string="Búsqueda">
+                <field name="active" string="Activo"/>
+                <field name="name" string="Nombre"/>
+                <field name="odoometer_limit" string="Límite"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_view_configuration_odoomerters" model="ir.actions.act_window">
+        <field name="name">Límite cambio Odómetro</field>
+        <field name="res_model">fleet.vehicle.odometer.limit</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>Aquí se pueden configurar los límites de cambio de odómetro.</p>
+        </field>
+    </record>
+
+    <menuitem name="Ingreso odómetro"
+              id="odoometer_configuration"
+              sequence="3"
+              action="action_view_configuration_odoomerters"
+              parent="fleet.fleet_configuration"/>
+
+</odoo>

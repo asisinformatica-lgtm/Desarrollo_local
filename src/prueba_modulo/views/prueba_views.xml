@@ -1,0 +1,42 @@
+<odoo>
+    <!-- Definición del menú -->
+
+
+    <!-- Definición de la acción -->
+    <record id="action_prueba" model="ir.actions.act_window">
+        <field name="name">Prueba</field>
+        <field name="res_model">prueba.modelo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Definición de la vista de árbol (lista) -->
+    <record id="view_prueba_tree" model="ir.ui.view">
+        <field name="name">prueba.modelo.tree</field>
+        <field name="model">prueba.modelo</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="nombre" />
+                <field name="descripcion" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Definición de la vista de formulario -->
+    <record id="view_prueba_form" model="ir.ui.view">
+        <field name="name">prueba.modelo.form</field>
+        <field name="model">prueba.modelo</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="nombre" />
+                        <field name="descripcion" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_prueba_root" name="Prueba" active="True" />
+    <menuitem id="menu_prueba" name="Prueba" parent="menu_prueba_root" action="action_prueba" />
+</odoo>

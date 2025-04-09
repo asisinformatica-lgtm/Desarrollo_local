@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_requisition_user,purchase.requisition.user,model_purchase_requisition,purchase.group_purchase_user,1,1,1,1
+access_purchase_requisition_line_user,purchase.requisition.line.user,model_purchase_requisition_line,purchase.group_purchase_user,1,1,1,0
+access_purchase_requisition_line_delete,Acceso eliminar líneas requisición,model_purchase_requisition_line,requisicion_purchase.group_delete_requisition_line,1,1,1,1
+access_export_excel_wizard,access.export.excel.wizard,model_export_excel_wizard,,1,1,1,1
+
+
+
+
+
+
+
+
