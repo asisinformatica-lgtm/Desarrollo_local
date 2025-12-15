@@ -1,0 +1,26 @@
+<odoo>
+    <record id="view_employee_form_gcp" model="ir.ui.view">
+        <field name="name">hr.employee.form.gcp</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='mobile_phone']" position="after">
+                <field name="salary_manual"/>
+                <field name="salary_daily" readonly="1"/>
+                <field name="salary_hourly" readonly="1"/>
+                <field name="schedule_type"/>
+                <field name="carnet_number"/>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_send_whatsapp"
+                        type="object"
+                        string="Enviar datos"
+                        class="btn-primary"
+                        icon="fa-whatsapp"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

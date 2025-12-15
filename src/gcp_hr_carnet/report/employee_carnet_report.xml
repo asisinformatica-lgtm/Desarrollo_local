@@ -1,0 +1,92 @@
+<odoo>
+
+    <!-- Acción del reporte -->
+    <report
+        id="action_employee_carnet_report"
+        model="hr.employee"
+        string="Gafete Empleado GCP"
+        report_type="qweb-pdf"
+        name="gcp_hr_carnet.employee_carnet_report"
+        file="gcp_hr_carnet.employee_carnet_report"
+        print_report_name="'Gafete - %s' % (object.name)"
+    />
+
+    <!-- Plantilla del gafete vertical -->
+    <template id="employee_carnet_report">
+        <t t-call="web.basic_layout">
+            <t t-foreach="docs" t-as="o">
+
+                <div class="page">
+
+                    <!-- CONTENEDOR GAFETE VERTICAL -->
+                    <div style="
+                        width:54mm;
+                        height:85.6mm;
+                        border-radius:8px;
+                        border:1px solid #0A3D62;
+                        padding:6mm;
+                        font-family:Arial, sans-serif;
+                        color:#0A3D62;
+                        box-sizing:border-box;
+                        text-align:center;
+                    ">
+
+                        <!-- HEADER -->
+                        <div>
+                            <img src="/gcp_hr_carnet/static/src/img/logo_gcp.png"
+                                 style="height:18mm;"/>
+                            <div style="font-size:9px;font-weight:bold;">
+                                Grupo Caribbean Port
+                            </div>
+                        </div>
+
+                        <!-- FOTO -->
+                        <div style="margin-top:5mm;">
+                            <t t-if="o.image_1920">
+                                <img t-att-src="'data:image/png;base64,%s' % o.image_1920"
+                                     style="
+                                        width:28mm;
+                                        height:28mm;
+                                        border-radius:50%;
+                                        object-fit:cover;
+                                        border:1px solid #0A3D62;
+                                     "/>
+                            </t>
+                        </div>
+
+                        <!-- DATOS -->
+                        <div style="margin-top:4mm;font-size:9px;line-height:1.4;">
+                            <div style="font-weight:bold;font-size:10px;">
+                                <t t-esc="o.name"/>
+                            </div>
+
+                            <div>
+                                <t t-esc="o.job_title"/>
+                            </div>
+
+                            <div>
+                                <t t-esc="o.department_id.name"/>
+                            </div>
+                        </div>
+
+                        <!-- CARNET -->
+                        <div style="margin-top:4mm;font-size:9px;">
+                            <strong>Carnet:</strong>
+                            <t t-esc="o.carnet_number"/>
+                        </div>
+
+                        <!-- CÓDIGO DE BARRAS -->
+                        <div style="margin-top:4mm;">
+                            <img t-att-src="'/report/barcode/Code128/%s' % o.carnet_number"
+                                 style="width:42mm;height:10mm;"/>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </t>
+        </t>
+    </template>
+
+</odoo>

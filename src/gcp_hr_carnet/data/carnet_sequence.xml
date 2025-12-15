@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_gcp_employee_carnet" model="ir.sequence">
+        <field name="name">Carnet Empleado GCP</field>
+        <field name="code">gcp.employee.carnet</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>
